@@ -26,6 +26,7 @@ function Router() {
         <Route path="/telemetry" component={Telemetry} />
         <Route path="/anomalies" component={Anomalies} />
         <Route path="/rca/:anomalyId" component={RcaAnalysis} />
+        <Route path="/rca" component={RcaAnalysis} />
         <Route path="/ask" component={AskCloudPulse} />
         <Route path="/carbon" component={CarbonIntelligence} />
         <Route path="/costs" component={CostAndCarbon} />

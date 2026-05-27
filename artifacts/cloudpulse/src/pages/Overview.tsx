@@ -151,7 +151,7 @@ export default function Overview() {
               <Line type="monotone" dataKey="aws" name="AWS CloudWatch" stroke="#0D9488" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
               <Line type="monotone" dataKey="gcp" name="GCP Monitoring" stroke="#06B6D4" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
               <Line type="monotone" dataKey="azure" name="Azure Monitor" stroke="#3B82F6" strokeWidth={2} dot={false} activeDot={{ r: 4 }} />
-              <Line type="dashed" dataKey={() => 80} stroke="#ef4444" strokeWidth={1} strokeDasharray="5 5" dot={false} activeDot={false} name="Threshold" />
+              <Line type="monotone" dataKey={() => 80} stroke="#ef4444" strokeWidth={1} strokeDasharray="5 5" dot={false} activeDot={false} name="Threshold" />
             </LineChart>
           </ResponsiveContainer>
         </div>

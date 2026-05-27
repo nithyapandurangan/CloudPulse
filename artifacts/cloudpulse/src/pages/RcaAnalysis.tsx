@@ -112,7 +112,7 @@ export default function RcaAnalysis() {
                 <YAxis stroke="#64748b" fontSize={12} tickLine={false} axisLine={false} domain={[0, 160]} />
                 <Tooltip contentStyle={{ backgroundColor: '#1e293b', borderColor: '#334155', color: '#f1f5f9' }} />
                 <Line type="monotone" dataKey="value" stroke="#0D9488" strokeWidth={2} dot={{ r: 3, fill: '#0D9488' }} />
-                <Line type="dashed" dataKey={() => 80} stroke="#ef4444" strokeWidth={1} strokeDasharray="5 5" dot={false} activeDot={false} />
+                <Line type="monotone" dataKey={() => 80} stroke="#ef4444" strokeWidth={1} strokeDasharray="5 5" dot={false} activeDot={false} />
               </LineChart>
             </ResponsiveContainer>
           </div>
