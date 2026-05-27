@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "CloudPulse"
+version = "1.0.0"
+id = "artifacts/cloudpulse"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18968
+
+[services.development]
+run = "pnpm --filter @workspace/cloudpulse run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/cloudpulse", "run", "build" ]
+publicDir = "artifacts/cloudpulse/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18968"
+BASE_PATH = "/"
