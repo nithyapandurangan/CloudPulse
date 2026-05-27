@@ -36,7 +36,7 @@ export function Sidebar({ collapsed, setCollapsed }: SidebarProps) {
     {
       label: "INTELLIGENCE",
       items: [
-        { name: "Overview", path: "/", icon: LayoutDashboard },
+        { name: "Dashboard", path: "/", icon: LayoutDashboard },
         { name: "Telemetry", path: "/telemetry", icon: Activity },
         { name: "Anomalies", path: "/anomalies", icon: AlertTriangle, badge: "7" },
         { name: "RCA Analysis", path: "/rca/anomaly-1", icon: Search },

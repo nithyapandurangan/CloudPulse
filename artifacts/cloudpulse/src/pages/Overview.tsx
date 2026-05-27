@@ -165,8 +165,8 @@ export default function Overview() {
           <div className="flex items-center gap-3 mb-6">
             <h2 className="text-lg font-semibold text-slate-100">Real-Time Anomaly Feed</h2>
             <span className="px-2.5 py-0.5 text-xs font-medium bg-teal-500/10 text-teal-400 rounded-full border border-teal-500/20 flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
-              AI-Powered by Ollama
+              <span className="w-1.5 h-1.5 rounded-full bg-teal-500 animate-pulse"></span>
+              Live
             </span>
           </div>
           <div className="space-y-3 flex-1">
@@ -211,42 +211,60 @@ export default function Overview() {
 
         {/* Cost Optimization */}
         <section className="bg-slate-800 rounded-xl border border-slate-700 p-6 flex flex-col h-full">
-          <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center justify-between mb-5">
             <div className="flex items-center gap-3">
               <h2 className="text-lg font-semibold text-slate-100">Cost Optimization</h2>
               <span className="px-2.5 py-0.5 text-xs font-medium bg-teal-500/10 text-teal-400 rounded-full border border-teal-500/20">
                 AI Analysis
               </span>
             </div>
-            <span className="text-sm font-semibold text-teal-400">
-              Total Savings: $9,890
-            </span>
+            <div className="text-right">
+              <div className="text-xs text-slate-500 mb-0.5">Potential savings</div>
+              <div className="text-sm font-bold text-green-400">
+                ${costs.reduce((sum, c) => sum + c.monthlySavings, 0).toLocaleString()}<span className="text-xs font-normal text-slate-500">/mo</span>
+              </div>
+            </div>
           </div>
           
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1">
-            {costs.map((cost) => (
-              <div key={cost.id} className="bg-slate-900 border border-slate-700 rounded-lg p-4 flex flex-col justify-between hover:border-slate-600 transition-colors">
-                <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 tracking-wider">
-                    {cost.cloud} • {cost.region}
-                  </span>
-                  <h3 className="text-sm font-semibold text-slate-200 mt-1 mb-1 leading-tight">{cost.title}</h3>
-                  <p className="text-xs text-slate-400 line-clamp-2">{cost.description}</p>
+          <div className="flex flex-col gap-3 flex-1">
+            {costs.map((cost) => {
+              const maxSavings = Math.max(...costs.map(c => c.monthlySavings));
+              const pct = Math.round((cost.monthlySavings / maxSavings) * 100);
+              return (
+                <div key={cost.id} className="bg-slate-900 border border-slate-700 rounded-lg p-4 hover:border-slate-600 transition-colors">
+                  <div className="flex items-start justify-between gap-3 mb-2">
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 mb-0.5">
+                        <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
+                          cost.cloud === 'AWS' ? 'bg-orange-500/10 text-orange-400' :
+                          cost.cloud === 'GCP' ? 'bg-blue-500/10 text-blue-400' :
+                          'bg-sky-500/10 text-sky-400'
+                        }`}>{cost.cloud}</span>
+                        <span className="text-[10px] text-slate-500">{cost.region}</span>
+                      </div>
+                      <h3 className="text-sm font-semibold text-slate-200 leading-tight">{cost.title}</h3>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <div className="text-base font-bold text-green-400">${cost.monthlySavings.toLocaleString()}</div>
+                      <div className="text-[10px] text-slate-500">per month</div>
+                    </div>
+                  </div>
+                  <p className="text-xs text-slate-400 mb-3 leading-relaxed">{cost.description}</p>
+                  <div className="flex items-center gap-3">
+                    <div className="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                      <div className="h-full bg-green-500/60 rounded-full" style={{ width: `${pct}%` }} />
+                    </div>
+                    <button className={`shrink-0 text-xs font-medium px-3 py-1 rounded transition-colors ${
+                      cost.action === 'terminate'
+                        ? 'bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20'
+                        : 'bg-teal-500/10 text-teal-400 hover:bg-teal-500/20 border border-teal-500/20'
+                    }`}>
+                      {cost.action === 'terminate' ? 'Terminate' : 'Optimize'}
+                    </button>
+                  </div>
                 </div>
-                <div className="flex items-center justify-between mt-4">
-                  <button className={`text-xs font-medium px-3 py-1.5 rounded transition-colors ${
-                    cost.action === 'terminate' 
-                      ? 'bg-red-500/10 text-red-400 hover:bg-red-500/20' 
-                      : 'bg-blue-500/10 text-blue-400 hover:bg-blue-500/20'
-                  }`}>
-                    {cost.action === 'terminate' ? 'Terminate' : 'Optimize'}
-                  </button>
-                  <span className="text-sm font-bold text-green-400">
-                    +${cost.monthlySavings}
-                  </span>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
 

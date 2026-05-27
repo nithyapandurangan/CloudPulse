@@ -6,7 +6,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import { motion, AnimatePresence } from "framer-motion";
 
 const routeNames: Record<string, string> = {
-  "/": "Overview",
+  "/": "Dashboard",
   "/telemetry": "Telemetry",
   "/anomalies": "Anomalies",
   "/ask": "Ask CloudPulse",
@@ -124,7 +124,7 @@ export function Header({ collapsed, setCollapsed }: HeaderProps) {
 
       <div className="flex items-center gap-4">
         {/* Notifications */}
-        <div className="relative" ref={notifRef}>
+        <div className="relative flex items-center" ref={notifRef}>
           <button
             onClick={() => setNotifOpen(o => !o)}
             className="text-slate-400 hover:text-slate-100 transition-colors relative"
