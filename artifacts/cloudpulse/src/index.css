@@ -169,3 +169,41 @@
     @apply font-sans antialiased bg-background text-foreground;
   }
 }
+
+/* ─── Light mode: remap slate palette so all hardcoded bg-slate-* / text-slate-* classes flip ─── */
+html.light {
+  /* Invert the slate scale: darkest becomes lightest and vice-versa */
+  --color-slate-950: #f8fafc;
+  --color-slate-900: #f1f5f9;
+  --color-slate-800: #e2e8f0;
+  --color-slate-700: #cbd5e1;
+  --color-slate-600: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-400: #475569;
+  --color-slate-300: #334155;
+  --color-slate-200: #1e293b;
+  --color-slate-100: #0f172a;
+  --color-slate-50:  #020617;
+
+  /* Update semantic CSS vars for light mode */
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --card-border: 214 32% 91%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --popover-border: 214 32% 91%;
+  --muted: 210 40% 93%;
+  --muted-foreground: 215 25% 40%;
+  --accent: 210 40% 93%;
+  --accent-foreground: 222 47% 11%;
+  --border: 214 32% 87%;
+  --input: 214 32% 87%;
+
+  --sidebar: 210 40% 96%;
+  --sidebar-foreground: 222 47% 11%;
+  --sidebar-border: 214 32% 87%;
+  --sidebar-accent: 210 40% 90%;
+  --sidebar-accent-foreground: 222 47% 11%;
+}
